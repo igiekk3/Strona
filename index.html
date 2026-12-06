@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pl" data-theme="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizzeria Fiamma – pizza z pieca opalanego drewnem</title>
+  <meta name="description" content="Pizzeria Fiamma – ciasto dojrzewające 48 godzin, pieczone w piecu opalanym drewnem. Zobacz menu, godziny otwarcia i zamów telefonicznie.">
+  <script>
+    // Ustaw motyw zanim strona się narysuje (bez migania).
+    (function () {
+      try {
+        var t = localStorage.getItem("fiamma-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "classic";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <a class="logo" href="#top">Fiamma</a>
+  <nav class="nav" id="nav">
+    <a href="#menu">Menu</a>
+    <a href="#kuchnia">Kuchnia</a>
+    <a href="#o-nas">O nas</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="btn btn-small" href="tel:+48000000000">Zadzwoń</a>
+  </nav>
+  <div class="themes" role="group" aria-label="Motyw kolorystyczny">
+    <button class="theme-dot" data-theme-set="classic" title="Klasyczny" aria-label="Motyw klasyczny"></button>
+    <button class="theme-dot" data-theme-set="night" title="Wieczorny" aria-label="Motyw wieczorny"></button>
+    <button class="theme-dot" data-theme-set="basil" title="Bazylia" aria-label="Motyw bazylia"></button>
+  </div>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="embers" aria-hidden="true">
+      <span style="left:8%;animation-delay:0s;animation-duration:9s"></span>
+      <span style="left:20%;animation-delay:2.5s;animation-duration:11s"></span>
+      <span style="left:34%;animation-delay:5s;animation-duration:8s"></span>
+      <span style="left:48%;animation-delay:1s;animation-duration:10s"></span>
+      <span style="left:62%;animation-delay:3.5s;animation-duration:12s"></span>
+      <span style="left:74%;animation-delay:6s;animation-duration:9s"></span>
+      <span style="left:88%;animation-delay:2s;animation-duration:10s"></span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-inner">
+        <p class="eyebrow">Piec opalany drewnem · od 2015</p>
+        <h1>Pizza, która<br>wraca do domu</h1>
+        <p class="lead">Ciasto dojrzewa 48 godzin, sos robimy z pomidorów San Marzano, a pizza piecze się w 90 sekund w 450°C.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">Zobacz menu</a>
+          <a class="btn btn-ghost" href="tel:+48000000000">Zamów: 000 000 000</a>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+    </div>
+    <svg class="wave wave-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,80 L0,80 Z" fill="var(--bg)"/></svg>
+  </section>
+
+  <section class="section" id="menu">
+    <h2>Menu</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-cat="all">Wszystkie</button>
+      <button class="tab" data-cat="klasyczne">Klasyczne</button>
+      <button class="tab" data-cat="mięsne">Mięsne</button>
+      <button class="tab" data-cat="wege">Wege</button>
+    </div>
+    <p class="note">Ceny za pizzę 32 cm. Wersja 42 cm: +12 zł. Ciasto bezglutenowe: +8 zł.</p>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section class="section" id="kuchnia">
+    <h2>Z naszej kuchni</h2>
+    <p class="note">Cztery rzeczy, na których nie oszczędzamy.</p>
+    <div class="features">
+      <article class="feature">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="38" rx="22" ry="14"/><path d="M18 34c4-6 10-9 14-9s10 3 14 9"/><path d="M24 40c3 2 13 2 16 0"/><path d="M24 14c-2 3 2 5 0 8M32 10c-2 3 2 5 0 8M40 14c-2 3 2 5 0 8"/></svg>
+        <h3>Ciasto 48 h</h3>
+        <p>Mąka 00, odrobina zakwasu i dwie doby spokojnego dojrzewania.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6c3 9 15 15 15 30a15 15 0 0 1-30 0c0-8 4-13 9-17 0 6 3 9 6 9-2-8-2-15 0-22z"/><path d="M32 56c-4 0-7-3-7-7 0-5 5-7 7-12 2 5 7 7 7 12 0 4-3 7-7 7z"/></svg>
+        <h3>Piec na drewno</h3>
+        <p>450°C i 90 sekund. Brzeg jest lekki, chrupiący i lekko przypalony.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="37" r="19"/><path d="M32 18l-7-9M32 18l7-9M32 18V6M32 18l-12 4M32 18l12 4"/><path d="M22 34c1-5 5-8 9-9"/></svg>
+        <h3>Pomidory San Marzano</h3>
+        <p>Słodkie, mało kwaśne, zgniecione ręcznie. Sos to tylko pomidor i sól.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 54C10 28 26 10 54 10c0 28-16 44-44 44z"/><path d="M10 54L38 26"/><path d="M26 38l-1-9M34 30l-1-8M20 44l-8-1"/></svg>
+        <h3>Świeże zioła</h3>
+        <p>Bazylia, rukola i rozmaryn dokładamy tuż przed podaniem.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-dark" id="o-nas">
+    <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,40 C1200,90 960,60 720,30 C480,0 240,90 0,40 Z" fill="var(--bg)"/></svg>
+    <div class="section">
+      <div class="two-col">
+        <div class="about-text">
+          <h2>O nas</h2>
+          <p>Fiamma to rodzinna pizzeria z jednym piecem i prostą zasadą: mało składników, ale najlepsze, jakie znajdziemy.</p>
+          <p>Mąkę typu 00 mieszamy z odrobiną zakwasu, ciasto odpoczywa dwie doby, a każdą pizzę rozciągamy ręcznie. Dzięki temu brzeg jest lekki, chrupiący i lekko przypalony w tych właściwych miejscach.</p>
+        </div>
+        <ul class="facts">
+          <li><strong>48 h</strong><span>dojrzewania ciasta</span></li>
+          <li><strong>450°C</strong><span>temperatura pieca</span></li>
+          <li><strong>90 s</strong><span>czas pieczenia</span></li>
+        </ul>
+      </div>
+    </div>
+    <svg class="wave wave-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,40 L1440,80 L0,80 Z" fill="var(--bg)"/></svg>
+  </section>
+
+  <section class="section" id="kontakt">
+    <h2>Kontakt i godziny</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Godziny otwarcia</h3>
+        <table class="hours" id="hours">
+          <tr data-day="1"><td>Poniedziałek</td><td>12:00 – 22:00</td></tr>
+          <tr data-day="2"><td>Wtorek</td><td>12:00 – 22:00</td></tr>
+          <tr data-day="3"><td>Środa</td><td>12:00 – 22:00</td></tr>
+          <tr data-day="4"><td>Czwartek</td><td>12:00 – 22:00</td></tr>
+          <tr data-day="5"><td>Piątek</td><td>12:00 – 23:00</td></tr>
+          <tr data-day="6"><td>Sobota</td><td>12:00 – 23:00</td></tr>
+          <tr data-day="0"><td>Niedziela</td><td>12:00 – 21:00</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Znajdziesz nas tutaj</h3>
+        <p>ul. Przykładowa 1<br>00-000 Twoje Miasto</p>
+        <p>Telefon: <a href="tel:+48000000000">000 000 000</a><br>
+        E-mail: <a href="mailto:kontakt@fiamma.example">kontakt@fiamma.example</a></p>
+        <p>Dostawa w promieniu 5 km. Minimalne zamówienie 40 zł.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,40 C1200,90 960,60 720,30 C480,0 240,90 0,40 Z" fill="var(--bg)"/></svg>
+  <p>© <span id="year"></span> Pizzeria Fiamma. Wszelkie prawa zastrzeżone.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
